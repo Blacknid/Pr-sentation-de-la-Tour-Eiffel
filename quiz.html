@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz & Vidéo | La Tour Eiffel</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .quiz-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        .question {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--tech-blue);
+        }
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .option-btn {
+            padding: 15px;
+            border: 2px solid #ddd;
+            background: #f9f9f9;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+        .option-btn:hover { border-color: var(--eiffel-brown); background: #f0f0f0; }
+        .option-btn.correct { background: #2ecc71; color: white; border-color: #27ae60; }
+        .option-btn.wrong { background: #e74c3c; color: white; border-color: #c0392b; }
+
+        #video-section {
+            display: none; /* Ascuns până la finalul quiz-ului */
+            text-align: center;
+            animation: fadeIn 1s ease-in;
+        }
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-content">
+            <span class="brand">EIFFEL.WIKI</span>
+            <ul>
+                <li><a href="index.html">Généralités</a></li>
+                <li><a href="histoire.html">Histoire</a></li>
+                <li><a href="ingenierie.html">Ingénierie</a></li>
+                <li><a href="sciences.html">Sciences & IT</a></li>
+                <li><a href="tourisme.html">Tourisme</a></li>
+                <li><a href="quiz.html" class="active">Quiz & Vidéo</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Testez vos Connaissances</h1>
+        <p>Répondez aux questions pour débloquer la vidéo documentaire exclusive sur la Dame de Fer.</p>
+
+        <div id="quiz-wrapper">
+            <div class="quiz-container" id="q1">
+                <p class="question">1. Quel était le nom original de la Tour Eiffel en 1889 ?</p>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(1, 'A', this)">Le Phare de Paris</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 'B', this)">La Tour de 300 mètres</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 'C', this)">Le Squelette de Fer</button>
+                    <button class="option-btn" onclick="checkAnswer(1, 'D', this)">La Pyramide de Tôle</button>
+                </div>
+            </div>
+
+            <div class="quiz-container" id="q2">
+                <p class="question">2. Pourquoi la tour a-t-elle été sauvée de la démolition en 1909 ?</p>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(2, 'A', this)">Pour son esthétique</button>
+                    <button class="option-btn" onclick="checkAnswer(2, 'B', this)">Grâce à la Télégraphie Sans Fil (TSF)</button>
+                    <button class="option-btn" onclick="checkAnswer(2, 'C', this)">Une décision de Napoléon III</button>
+                    <button class="option-btn" onclick="checkAnswer(2, 'D', this)">Elle était trop lourde à démonter</button>
+                </div>
+            </div>
+
+            <div class="quiz-container" id="q3">
+                <p class="question">3. Quel matériau compose majoritairement la structure ?</p>
+                <div class="options">
+                    <button class="option-btn" onclick="checkAnswer(3, 'A', this)">L'Acier trempé</button>
+                    <button class="option-btn" onclick="checkAnswer(3, 'B', this)">La Fonte</button>
+                    <button class="option-btn" onclick="checkAnswer(3, 'C', this)">Le Fer puddlé</button>
+                    <button class="option-btn" onclick="checkAnswer(3, 'D', this)">L'Aluminium</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="video-section">
+            <h2>Félicitations ! Voici votre récompense :</h2>
+            <p>Découvrez ce documentaire fascinant sur les coulisses techniques de la Tour Eiffel.</p>
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/watch?v=CslwVkH-VlA" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <br>
+            <p><em>Source : Chaîne YouTube Officielle de la Tour Eiffel</em></p>
+        </div>
+    </div>
+
+    <footer>© 2026 - Projet Encyclopédique Tour Eiffel</footer>
+
+    <script>
+        let score = 0;
+        const totalQuestions = 3;
+        const answers = { 1: 'B', 2: 'B', 3: 'C' };
+
+        function checkAnswer(qNum, choice, btn) {
+            // Prevenim click-uri multiple pe aceeași întrebare
+            const container = document.getElementById('q' + qNum);
+            const buttons = container.querySelectorAll('.option-btn');
+            buttons.forEach(b => b.disabled = true);
+
+            if (choice === answers[qNum]) {
+                btn.classList.add('correct');
+                score++;
+            } else {
+                btn.classList.add('wrong');
+                // Arătăm și răspunsul corect
+                buttons.forEach(b => {
+                    if (b.innerText.includes("300 mètres") || b.innerText.includes("TSF") || b.innerText.includes("puddlé")) {
+                        b.classList.add('correct');
+                    }
+                });
+            }
+
+            // Dacă s-a răspuns la toate întrebările
+            if (qNum === totalQuestions) {
+                setTimeout(() => {
+                    document.getElementById('video-section').style.display = 'block';
+                    window.scrollTo({ top: document.getElementById('video-section').offsetTop, behavior: 'smooth' });
+                }, 1000);
+            }
+        }
+    </script>
+</body>
+</html>
